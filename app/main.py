@@ -10,12 +10,12 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 def read_root():
     return {"status": "A biblioteca está online!"}
 
-@app.get("/livros")
+@app.get("/books")
 def get_livros():
     conn = psycopg2.connect(DATABASE_URL)
     cur = conn.cursor()
-    cur.execute("SELECT id, titulo, autor FROM livros;")
-    livros = cur.fetchall()
+    cur.execute("SELECT id, title, author FROM books;")
+    books = cur.fetchall()
     cur.close()
     conn.close()
-    return {"livros": livros}
+    return {"books": books}
